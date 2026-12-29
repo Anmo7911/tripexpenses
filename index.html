@@ -3095,64 +3095,269 @@
     </div>
   </div>
 
-  <!-- 2. Track Record Bento Stats (Compact Milestone Boxes with Work-Themed Colors, Smooth Glow, & Fast Number Count Effect) -->
-  <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 lg:gap-3.5 px-0.5 py-1">
-    <!-- Milestone 1: Trips (Indigo Theme) -->
-    <div onclick="handleMilestoneClick(this)" class="milestone-box milestone-trips p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center text-center select-none group">
-      <div class="milestone-icon-wrap w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center mx-auto mb-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <i data-lucide="compass" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.3]"></i>
-      </div>
-      <div class="flex flex-col items-center justify-center w-full">
-        <p id="showcase-stat-trips-val" class="milestone-val text-sm sm:text-base font-black leading-tight text-center">14</p>
-        <p id="showcase-stat-trips-lbl" class="milestone-lbl text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider mt-0.5 text-center leading-none">Trips Completed</p>
-      </div>
-    </div>
+  <!-- 2. 3D Zig-Zag Milestones (Scroll-Linked, Alternating Left/Right) -->
+  <style>
+    .zz-sync { display: none; }
 
-    <!-- Milestone 2: Spent/Managed (Emerald Theme) -->
-    <div onclick="handleMilestoneClick(this)" class="milestone-box milestone-spent p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center text-center select-none group">
-      <div class="milestone-icon-wrap w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center mx-auto mb-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <i data-lucide="wallet" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.3]"></i>
-      </div>
-      <div class="flex flex-col items-center justify-center w-full">
-        <p id="showcase-stat-spent-val" class="milestone-val text-sm sm:text-base font-black leading-tight text-center">₹4.8L</p>
-        <p id="showcase-stat-spent-lbl" class="milestone-lbl text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider mt-0.5 text-center leading-none">Total Managed</p>
-      </div>
-    </div>
+    .zz-runway {
+      position: relative;
+      width: 100%;
+      height: 260vh;
+    }
 
-    <!-- Milestone 3: Waypoints (Rose Theme) -->
-    <div onclick="handleMilestoneClick(this)" class="milestone-box milestone-waypoints p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center text-center select-none group">
-      <div class="milestone-icon-wrap w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center mx-auto mb-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <i data-lucide="map-pin" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.3]"></i>
-      </div>
-      <div class="flex flex-col items-center justify-center w-full">
-        <p id="showcase-stat-locations-val" class="milestone-val text-sm sm:text-base font-black leading-tight text-center">85</p>
-        <p id="showcase-stat-locations-lbl" class="milestone-lbl text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider mt-0.5 text-center leading-none">Waypoints Reached</p>
-      </div>
-    </div>
+    .zz-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px 10px;
+    }
 
-    <!-- Milestone 4: States (Amber Theme) -->
-    <div onclick="handleMilestoneClick(this)" class="milestone-box milestone-states p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center text-center select-none group">
-      <div class="milestone-icon-wrap w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center mx-auto mb-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <i data-lucide="map" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.3]"></i>
-      </div>
-      <div class="flex flex-col items-center justify-center w-full">
-        <p id="showcase-stat-states-val" class="milestone-val text-sm sm:text-base font-black leading-tight text-center">7</p>
-        <p id="showcase-stat-states-lbl" class="milestone-lbl text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider mt-0.5 text-center leading-none">States Traversed</p>
-      </div>
-    </div>
+    .zz-layout {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    <!-- Milestone 5: Kilometers (Sky Theme) -->
-    <div onclick="handleMilestoneClick(this)" class="milestone-box milestone-km p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center text-center col-span-2 lg:col-span-1 select-none group">
-      <div class="milestone-icon-wrap w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center mx-auto mb-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
-        <i data-lucide="navigation" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.3]"></i>
-      </div>
-      <div class="flex flex-col items-center justify-center w-full">
-        <p id="showcase-stat-km-val" class="milestone-val text-sm sm:text-base font-black leading-tight text-center">12,500</p>
-        <p id="showcase-stat-km-lbl" class="milestone-lbl text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider mt-0.5 text-center leading-none">Kilometers Covered</p>
-      </div>
-    </div>
+    .zz-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+
+    .zz-card {
+      position: absolute;
+      width: min(292px, 78vw);
+      height: 116px;
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: linear-gradient(145deg, rgba(28, 36, 54, 0.96), rgba(9, 13, 22, 0.98));
+      border: 1px solid color-mix(in srgb, var(--mc) 48%, rgba(255, 255, 255, 0.08));
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      user-select: none;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .zz-card.is-right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .zz-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--mc), color-mix(in srgb, var(--mc) 55%, #020617));
+      box-shadow: 0 10px 22px color-mix(in srgb, var(--mc) 42%, transparent);
+    }
+
+    .zz-meta { flex: 1; min-width: 0; }
+    .zz-val {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .zz-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.56);
+      margin-top: 5px;
+    }
+
+    .zz-dots {
+      position: absolute;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 40;
+    }
+    .zz-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .zz-dot.is-active {
+      height: 22px;
+      background: #4f46e5;
+      box-shadow: 0 0 12px rgba(79, 70, 229, 0.55);
+    }
+  </style>
+
+  <!-- Canonical IDs preserved for dynamic JS/API updates -->
+  <div class="zz-sync" id="zzSyncSource">
+    <p id="showcase-stat-trips-val">14</p><p id="showcase-stat-trips-lbl">Trips Completed</p>
+    <p id="showcase-stat-spent-val">₹4.8L</p><p id="showcase-stat-spent-lbl">Total Managed</p>
+    <p id="showcase-stat-locations-val">85</p><p id="showcase-stat-locations-lbl">Waypoints Reached</p>
+    <p id="showcase-stat-states-val">7</p><p id="showcase-stat-states-lbl">States Traversed</p>
+    <p id="showcase-stat-km-val">12,500</p><p id="showcase-stat-km-lbl">Kilometers Covered</p>
   </div>
 
+  <section class="zz-runway" id="zzRunway">
+    <div class="zz-sticky">
+      <div class="zz-layout">
+        <div class="zz-stage" id="zzStage"></div>
+        <div class="zz-dots" id="zzDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function initZigZagMilestones() {
+      const runway = document.getElementById('zzRunway');
+      const stage = document.getElementById('zzStage');
+      const dotsWrap = document.getElementById('zzDots');
+      const syncSource = document.getElementById('zzSyncSource');
+      if (!runway || !stage || !dotsWrap) return;
+
+      const defs = [
+        { valId: 'showcase-stat-trips-val', lblId: 'showcase-stat-trips-lbl', icon: 'compass', color: '#6366f1' },
+        { valId: 'showcase-stat-spent-val', lblId: 'showcase-stat-spent-lbl', icon: 'wallet', color: '#10b981' },
+        { valId: 'showcase-stat-locations-val', lblId: 'showcase-stat-locations-lbl', icon: 'map-pin', color: '#f43f5e' },
+        { valId: 'showcase-stat-states-val', lblId: 'showcase-stat-states-lbl', icon: 'map', color: '#f59e0b' },
+        { valId: 'showcase-stat-km-val', lblId: 'showcase-stat-km-lbl', icon: 'navigation', color: '#0ea5e9' }
+      ];
+
+      let currentProgress = 0;
+      let targetProgress = 0;
+      const cards = [];
+      const dots = [];
+
+      function scrollToStep(idx) {
+        const top = runway.getBoundingClientRect().top + window.scrollY;
+        const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: top + (idx / (defs.length - 1)) * maxScroll, behavior: 'smooth' });
+      }
+
+      defs.forEach((m, i) => {
+        const side = i % 2 === 0 ? -1 : 1;
+        const card = document.createElement('div');
+        card.className = `zz-card${side === 1 ? ' is-right' : ''}`;
+        card.style.setProperty('--mc', m.color);
+        card.innerHTML = `
+          <div class="zz-icon"><i data-lucide="${m.icon}" style="width:23px;height:23px;"></i></div>
+          <div class="zz-meta">
+            <p class="zz-val" data-mirror="${m.valId}"></p>
+            <p class="zz-lbl" data-mirror="${m.lblId}"></p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (Math.round(currentProgress) !== i) scrollToStep(i);
+          else if (typeof window.handleMilestoneClick === 'function') window.handleMilestoneClick(card);
+        });
+        stage.appendChild(card);
+        cards.push({ el: card, color: m.color, side });
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `zz-dot${i === 0 ? ' is-active' : ''}`;
+        dot.setAttribute('aria-label', m.lblId);
+        dot.addEventListener('click', () => scrollToStep(i));
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+
+      function syncText() {
+        defs.forEach(m => {
+          const val = document.getElementById(m.valId)?.textContent.trim() || '';
+          const lbl = document.getElementById(m.lblId)?.textContent.trim() || '';
+          const vEl = stage.querySelector(`[data-mirror="${m.valId}"]`);
+          const lEl = stage.querySelector(`[data-mirror="${m.lblId}"]`);
+          if (vEl && vEl.textContent !== val) vEl.textContent = val;
+          if (lEl && lEl.textContent !== lbl) lEl.textContent = lbl;
+        });
+      }
+
+      function updateTargetFromScroll() {
+        if (!runway.offsetHeight) {
+          targetProgress = 0;
+          return;
+        }
+        const rect = runway.getBoundingClientRect();
+        const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+        const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
+        targetProgress = raw * (defs.length - 1);
+      }
+
+      function render() {
+        updateTargetFromScroll();
+        currentProgress += (targetProgress - currentProgress) * 0.14;
+        const activeIdx = Math.round(currentProgress);
+
+        cards.forEach(({ el, color, side }, i) => {
+          const n = i - currentProgress;
+          const a = Math.abs(n);
+
+          const ty = n * 122;
+          const tx = side * Math.min(130, a * 78);
+          const rz = side * Math.min(10, a * 5.5);
+          const ry = side * -Math.min(32, a * 18);
+          const rx = Math.max(-28, Math.min(28, -n * 14));
+          const tz = 70 - a * 115;
+          const sc = Math.max(0.74, 1.05 - a * 0.16);
+
+          el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc})`;
+          el.style.opacity = Math.max(0, 1 - a * 0.38);
+          el.style.zIndex = Math.round(50 - a * 10);
+          el.style.pointerEvents = a < 1.5 ? 'auto' : 'none';
+          el.style.boxShadow = a < 0.35
+            ? `0 22px 46px rgba(0,0,0,0.68), 0 0 34px ${color}55`
+            : `0 10px 24px rgba(0,0,0,0.42)`;
+        });
+
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+        requestAnimationFrame(render);
+      }
+
+      if (syncSource && 'MutationObserver' in window) {
+        new MutationObserver(syncText).observe(syncSource, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+      }
+
+      window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
+      window.addEventListener('resize', updateTargetFromScroll, { passive: true });
+
+      syncText();
+      if (window.lucide) lucide.createIcons();
+      render();
+    })();
+  </script>
 </div>
 
     <!-- SPEND TREND GRAPH CARD -->
