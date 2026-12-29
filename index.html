@@ -3095,18 +3095,18 @@
     </div>
   </div>
 
-  <!-- 2. 3D Zig-Zag Milestones (Seamless, Tight Below Carousel, 60fps Scroll-Linked) -->
+  <!-- 2. 3D Zig-Zag Milestones (Compact, Seamless, Clear All the Way to #5) -->
   <style>
     .zz-sync { display: none; }
 
-    /* Full-bleed seamless wrapper matching the Hero Carousel (no left/right border clipping) */
+    /* Full-bleed seamless wrapper with generous bottom runway so cards 4 & 5 scroll into full focus */
     .zz-wrap {
       position: relative;
       margin-left: -1rem;
       margin-right: -1rem;
       margin-top: 0.25rem !important;
       width: calc(100% + 2rem);
-      padding: 0.5rem 1rem 1.75rem;
+      padding: 0.5rem 1rem 32vh;
       overflow-x: clip;
       overflow-y: visible;
     }
@@ -3115,7 +3115,7 @@
         margin-left: -1.5rem;
         margin-right: -1.5rem;
         width: calc(100% + 3rem);
-        padding: 0.5rem 1.5rem 2rem;
+        padding: 0.5rem 1.5rem 30vh;
       }
     }
     @media (min-width: 1024px) {
@@ -3123,13 +3123,13 @@
         margin-left: -2rem;
         margin-right: -2rem;
         width: calc(100% + 4rem);
-        padding: 0.5rem 2rem 2.25rem;
+        padding: 0.5rem 2rem 28vh;
       }
     }
 
     .zz-list {
       position: relative;
-      max-width: 460px;
+      max-width: 420px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -3137,19 +3137,20 @@
       perspective: 950px;
     }
 
-    /* GPU-composited card: only transform & opacity change during scroll (zero lag) */
+    /* Compact shorter width + GPU-composited transform/opacity */
     .zz-card {
       position: relative;
-      width: 100%;
-      max-width: 310px;
-      border-radius: 22px;
-      padding: 15px 18px;
+      width: fit-content;
+      min-width: 210px;
+      max-width: 245px;
+      border-radius: 20px;
+      padding: 12px 16px;
       background: linear-gradient(145deg, rgba(24, 31, 48, 0.96), rgba(9, 13, 22, 0.98));
       border: 1px solid color-mix(in srgb, var(--mc) 42%, rgba(255, 255, 255, 0.08));
-      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.24);
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.22);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
       user-select: none;
       will-change: transform, opacity;
@@ -3172,10 +3173,10 @@
     }
 
     .zz-icon {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
-      border-radius: 14px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3184,22 +3185,24 @@
       box-shadow: 0 8px 18px color-mix(in srgb, var(--mc) 36%, transparent);
     }
 
-    .zz-meta { flex: 1; min-width: 0; }
+    .zz-meta { min-width: 0; }
     .zz-val {
-      font-size: 1.7rem;
+      font-size: 1.55rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.05;
       color: #fff;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .zz-lbl {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.62);
-      margin-top: 4px;
+      color: rgba(248, 250, 252, 0.65);
+      margin-top: 3px;
+      white-space: nowrap;
     }
   </style>
 
@@ -3239,7 +3242,7 @@
         card.className = `zz-card ${side === -1 ? 'is-left' : 'is-right'}`;
         card.style.setProperty('--mc', m.color);
         card.innerHTML = `
-          <div class="zz-icon"><i data-lucide="${m.icon}" style="width:22px;height:22px;"></i></div>
+          <div class="zz-icon"><i data-lucide="${m.icon}" style="width:20px;height:20px;"></i></div>
           <div class="zz-meta">
             <p class="zz-val" data-mirror="${m.valId}"></p>
             <p class="zz-lbl" data-mirror="${m.lblId}"></p>
@@ -3263,33 +3266,40 @@
         });
       }
 
-      // Event-driven 60fps scroll update (no idle rAF loop, no boxShadow repaints)
+      // Event-driven 60fps scroll update with full bottom-card clarity
       let ticking = false;
       function updateTransforms() {
         ticking = false;
         const vh = window.innerHeight || 720;
-        const focusY = vh * 0.56;
+        const scrollBottom = window.scrollY + vh;
+        const docHeight = document.documentElement.scrollHeight;
+        const nearBottom = docHeight - scrollBottom <= 40;
+
+        // Focus band sits near middle; shifts smoothly lower near page bottom so #4 & #5 become crisp
+        const focusY = nearBottom ? vh * 0.68 : vh * 0.54;
 
         for (let i = 0; i < cards.length; i++) {
           const { el, side } = cards[i];
           const r = el.getBoundingClientRect();
-          if (r.height === 0) return; // hidden mode
+          if (r.height === 0) return;
 
           const cy = r.top + r.height * 0.5;
-          // Normalized offset: 0 = focused, negative = above, positive = below
-          const norm = Math.max(-1.6, Math.min(1.6, (cy - focusY) / (vh * 0.48)));
+          const norm = Math.max(-1.5, Math.min(1.5, (cy - focusY) / (vh * 0.45)));
           const abs = Math.abs(norm);
 
-          // Gentle zig-zag swing inside viewport bounds (no clipped edges)
-          const tx = side * Math.min(46, abs * 36);
-          const rz = side * Math.min(4.5, abs * 3.5);
-          const ry = side * -Math.min(18, abs * 14);
-          const sc = Math.max(0.9, 1.03 - abs * 0.085);
-          const op = Math.max(0.55, 1 - abs * 0.28);
+          // Keep card #4 & #5 clear when scrolled to the bottom
+          const isClearAtBottom = nearBottom && i >= cards.length - 2;
+          const effAbs = isClearAtBottom ? Math.min(abs, 0.15) : abs;
+
+          const tx = side * Math.min(36, effAbs * 28);
+          const rz = side * Math.min(4, effAbs * 3.2);
+          const ry = side * -Math.min(16, effAbs * 13);
+          const sc = Math.max(0.92, 1.03 - effAbs * 0.075);
+          const op = Math.max(0.68, 1 - effAbs * 0.24);
 
           el.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, 0px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
           el.style.opacity = op.toFixed(3);
-          el.classList.toggle('is-focused', abs < 0.35);
+          el.classList.toggle('is-focused', effAbs < 0.35);
         }
       }
 
@@ -3311,7 +3321,6 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
 
-      // Re-run transform once UPCOMING mode becomes visible
       const showcaseEl = document.getElementById('ui-upcoming-showcase');
       if (showcaseEl && 'MutationObserver' in window) {
         new MutationObserver(() => onScroll()).observe(showcaseEl, {
